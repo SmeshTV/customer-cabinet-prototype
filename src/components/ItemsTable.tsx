@@ -1,12 +1,13 @@
-import { order } from '../data'
+import type { Order } from '../types'
 import { rubles } from '../format'
 import type { DemoState } from '../statuses'
 
 interface Props {
+  order: Order
   state: DemoState
 }
 
-export default function ItemsTable({ state }: Props) {
+export default function ItemsTable({ order, state }: Props) {
   const matched = order.items.filter((item) => item.status === 'matched').length
 
   return (

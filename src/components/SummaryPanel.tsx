@@ -1,12 +1,15 @@
-import { order, derivedTotalKopecks } from '../data'
+import { derivedTotalKopecks } from '../data'
+import type { Order } from '../types'
 import { rubles } from '../format'
 import type { DemoState } from '../statuses'
 
 interface Props {
+  order: Order
   state: DemoState
 }
 
-export default function SummaryPanel({ state }: Props) {
+export default function SummaryPanel({ order, state }: Props) {
+  const total = derivedTotalKopecks(order)
   const matchedCount = state.showOffers ? order.processedCount : 0
   const paymentLabel = state.invoiceReady
     ? state.paymentIndex === 2
@@ -25,7 +28,7 @@ export default function SummaryPanel({ state }: Props) {
         </p>
       ) : (
         <p className="summary-total">
-          <span className="summary-value">{rubles(derivedTotalKopecks)}</span>
+          <span className="summary-value">{rubles(total)}</span>
           <span className="summary-note">
             {state.totalMode === 'preliminary'
               ? `предварительно · подобрано ${matchedCount} из ${order.totalCount} позиций`
