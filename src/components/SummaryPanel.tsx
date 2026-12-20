@@ -45,7 +45,7 @@ export default function SummaryPanel({ order, state }: Props) {
       </div>
 
       {state.invoiceReady ? (
-        <a className="btn btn-primary" href={order.invoice.url} download={order.invoice.filename}>
+        <a className="btn btn-primary" href={`materials/${order.invoice.filename}`} download={order.invoice.filename}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2v8m0 0L5 7.2M8 10l3-2.8M3 12.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

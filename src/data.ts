@@ -13,7 +13,7 @@ if (derivedTotalKopecks(bundledOrder) !== bundledOrder.totalKopecks) {
 
 export async function loadOrder(): Promise<Order | null> {
   try {
-    const res = await fetch(`/api/orders/${bundledOrder.number}`, { cache: 'no-store' })
+    const res = await fetch(`api/orders/${bundledOrder.number}`, { cache: 'no-store' })
     if (!res.ok) return null
     const order = (await res.json()) as Order
     if (derivedTotalKopecks(order) !== order.totalKopecks) return null
